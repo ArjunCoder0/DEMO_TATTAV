@@ -14,6 +14,7 @@
   <meta property="og:description"
     content="TattvaSilicon MoralSemi Pvt. Ltd. brings together semiconductor engineering, intelligent robotics, agentic AI and enterprise technology." />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://www.tattvasilicon.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1357,6 +1358,7 @@
 
       locations: [
         { id: "navi-mumbai", city: "Navi Mumbai", region: "Maharashtra, India", role: "Corporate Headquarters", coords: [72.9963, 19.1510], confirmed: true, address: "Plot No 20, Sector 17, Airoli, Navi Mumbai – 400708, Maharashtra, India", description: "Primary corporate headquarters and integrated engineering hub overseeing semiconductor, AI, robotics, and enterprise delivery." },
+        { id: "pune", city: "Pune", region: "Maharashtra, India", role: "Regional Presence (Type Pending Confirmation)", coords: [73.8567, 18.5204], confirmed: false, address: "[Location Designation Pending Confirmation]", description: "Strategic presence in Pune's software, automotive electronics, AI, and embedded engineering corridor." },
         { id: "bengaluru", city: "Bengaluru", region: "Karnataka, India", role: "Regional Presence (Type Pending Confirmation)", coords: [77.5946, 12.9716], confirmed: false, address: "[Location Designation Pending Confirmation]", description: "Strategic presence within India's semiconductor, embedded systems, and enterprise software engineering ecosystem." },
         { id: "hyderabad", city: "Hyderabad", region: "Telangana, India", role: "Regional Presence (Type Pending Confirmation)", coords: [78.4867, 17.3850], confirmed: false, address: "[Location Designation Pending Confirmation]", description: "Regional engineering and enterprise cloud/IT delivery footprint supporting silicon and enterprise initiatives." },
         { id: "dubai", city: "Dubai", region: "United Arab Emirates", role: "Regional Presence (Type Pending Confirmation)", coords: [55.2708, 25.2048], confirmed: false, address: "[Location Designation Pending Confirmation]", description: "Middle East enterprise modernization and government middleware integration presence." },
@@ -2603,7 +2605,20 @@ async function mountGlobalMap(containerId, focusCityId = null) {
   nodes.append("circle").attr("class", "map-selected-ping map-ping-ring").attr("r", 5).attr("fill", "none").attr("stroke", "#67E8F9").attr("stroke-width", 1.4).style("opacity", d => d.id === activeId ? 1 : 0);
   nodes.append("circle").attr("class", "map-outer-glow").attr("r", d => (d.id === activeId ? 12 : d.confirmed ? 9 : 6.5)).attr("fill", d => d.confirmed ? "rgba(56,189,248,0.25)" : "rgba(148,163,184,0.2)");
   nodes.append("circle").attr("class", "map-core-dot").attr("r", d => (d.id === activeId ? 5.5 : d.confirmed ? 4.5 : 3.5)).attr("fill", d => d.id === activeId ? "#22D3EE" : d.confirmed ? "#38BDF8" : "#E2E8F0").attr("stroke", "#071426").attr("stroke-width", 1.5);
-  nodes.append("text").attr("class", "map-city-label").attr("x", 10).attr("y", 4).attr("fill", d => d.id === activeId ? "#67E8F9" : "#CBD5E1").attr("font-family", "JetBrains Mono, monospace").attr("font-size", "10.5px").attr("font-weight", d => d.confirmed || d.id === activeId ? "600" : "400").text(d => d.city + (d.confirmed ? " (HQ)" : ""));
+  const LABEL_OFFSETS = {
+    "navi-mumbai": { x: -10, y: -6, anchor: "end" },
+    "pune": { x: -10, y: 12, anchor: "end" },
+    "hyderabad": { x: 10, y: -4, anchor: "start" },
+    "bengaluru": { x: 10, y: 12, anchor: "start" }
+  };
+  nodes.append("text").attr("class", "map-city-label")
+    .attr("x", d => (LABEL_OFFSETS[d.id]?.x ?? 10))
+    .attr("y", d => (LABEL_OFFSETS[d.id]?.y ?? 4))
+    .attr("text-anchor", d => (LABEL_OFFSETS[d.id]?.anchor ?? "start"))
+    .attr("fill", d => d.id === activeId ? "#67E8F9" : "#CBD5E1")
+    .attr("font-family", "JetBrains Mono, monospace").attr("font-size", "10.5px")
+    .attr("font-weight", d => d.confirmed || d.id === activeId ? "600" : "400")
+    .text(d => d.city + (d.confirmed ? " (HQ)" : ""));
 
   MAP_INSTANCES.set(containerId, { svg });
   highlightMapCity(containerId, activeId);
