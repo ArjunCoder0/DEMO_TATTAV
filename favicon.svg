@@ -1,18 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="tsBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#061A2B"/>
-      <stop offset="100%" stop-color="#08283A"/>
-    </linearGradient>
-    <linearGradient id="tsWave" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="50%" stop-color="#22D3EE"/>
-      <stop offset="100%" stop-color="#14B8A6"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#tsBg)"/>
-  <circle cx="32" cy="32" r="24" stroke="url(#tsWave)" stroke-width="2.6" opacity="0.85"/>
-  <circle cx="32" cy="32" r="17" stroke="rgba(56,189,248,0.32)" stroke-width="1.6" stroke-dasharray="4 4"/>
-  <path d="M13 34 C19 18, 25.5 18, 32 32 C38.5 46, 45 46, 51 30" stroke="url(#tsWave)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
-  <circle cx="32" cy="32" r="4" fill="#ECFEFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#071b32"/>
+  <path fill="#effcff" d="M2 5H30L26 10H15V28L10 23V10H6Z"/>
+  <path fill="none" stroke="#75eaff" stroke-width="4" d="M18 13H23A6.5 6.5 0 0 1 23 26H18"/>
+  <path fill="none" stroke="#75eaff" stroke-width="3" d="M18 11V16Q18 19 21 19H24"/>
 </svg>

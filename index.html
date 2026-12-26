@@ -14,7 +14,7 @@
   <meta property="og:description"
     content="TattvaSilicon MoralSemi Pvt. Ltd. brings together semiconductor engineering, intelligent robotics, agentic AI and enterprise technology." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=ts" />
   <link rel="canonical" href="https://www.tattvasilicon.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -127,19 +127,6 @@
       background: rgba(5, 13, 26, 0.92);
       border-bottom-color: rgba(56, 189, 248, 0.28);
       box-shadow: 0 16px 40px -18px rgba(2, 10, 26, 0.85);
-    }
-
-    /* Fluid Wave Brand Mark */
-    .brand-wave-ring { transform-origin: 18px 18px; animation: waveMarkBreathe 4.2s ease-in-out infinite; }
-    .brand-wave-path { stroke-dasharray: 44; stroke-dashoffset: 0; animation: wavePathPulse 3.6s ease-in-out infinite; }
-    .group:hover .brand-wave-ring { animation-duration: 1.5s; }
-    @keyframes waveMarkBreathe {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
-    @keyframes wavePathPulse {
-      0%, 100% { stroke-dashoffset: 0; filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
-      50% { stroke-dashoffset: 8; filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9)); }
     }
 
     /* Pill Nav Links & Glass Dropdowns */
@@ -773,7 +760,6 @@
     /* =====================================================================
        MEETING UPDATES:
        - Light & Dark Mode Theme System (Clean White + Greenish-Blue/Teal)
-       - Moving Electric Current Logo Animation
        - Animated Product Showcase Slideshow (Services)
        - Smooth Scroll Quick-Jump Bar & Compact Airy Homepage Rhythm
     ===================================================================== */
@@ -898,34 +884,6 @@
     }
     .icon-orb {
       background: linear-gradient(135deg, #062134 0%, #0284C7 55%, #14B8A6 100%) !important;
-    }
-
-    /* Animated Electric Current Logo (visible flowing energy inside emblem!) */
-    .logo-current-outer {
-      stroke-dasharray: 28 70;
-      animation: currentOrbit 2.6s linear infinite;
-      filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.95));
-    }
-    .logo-current-outer-2 {
-      stroke-dasharray: 18 80;
-      animation: currentOrbitRev 3.2s linear infinite;
-      filter: drop-shadow(0 0 4px rgba(45, 212, 191, 0.95));
-    }
-    .logo-current-arc {
-      stroke-dasharray: 16 28;
-      animation: currentFlowArc 1.6s linear infinite;
-      filter: drop-shadow(0 0 5px #22D3EE);
-    }
-    .logo-core-spark {
-      transform-origin: 22px 22px;
-      animation: sparkPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes currentOrbit { to { stroke-dashoffset: -98; } }
-    @keyframes currentOrbitRev { to { stroke-dashoffset: 98; } }
-    @keyframes currentFlowArc { to { stroke-dashoffset: -44; } }
-    @keyframes sparkPulse {
-      0%, 100% { transform: scale(0.92); opacity: 0.85; filter: drop-shadow(0 0 3px #22D3EE); }
-      50% { transform: scale(1.28); opacity: 1; filter: drop-shadow(0 0 9px #5EEAD4); }
     }
 
     /* Theme Toggle Icon Micro-Transition */
@@ -1233,26 +1191,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-[68px] sm:h-[76px] lg:h-[86px] gap-2 sm:gap-3 lg:gap-4">
         <a href="#/" class="flex items-center gap-3.5 shrink-0 group focus:outline-none focus:ring-2 focus:ring-teal-300 rounded-full py-1 pr-3" aria-label="TattvaSilicon MoralSemi Pvt. Ltd. Home">
-          <svg width="46" height="46" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="brand-logo-mobile shrink-0 overflow-visible">
-            <defs>
-              <linearGradient id="tsWaveBrand" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38BDF8"/>
-                <stop offset="50%" stop-color="#22D3EE"/>
-                <stop offset="100%" stop-color="#14B8A6"/>
-              </linearGradient>
-              <linearGradient id="tsCurrentHot" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#22D3EE"/>
-                <stop offset="50%" stop-color="#ECFEFF"/>
-                <stop offset="100%" stop-color="#2DD4BF"/>
-              </linearGradient>
-            </defs>
-            <circle cx="22" cy="22" r="19" stroke="rgba(45,212,191,0.28)" stroke-width="1.4" fill="#061A2B"/>
-            <circle class="logo-current-outer" cx="22" cy="22" r="19" stroke="url(#tsCurrentHot)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-            <circle class="logo-current-outer-2" cx="22" cy="22" r="14.5" stroke="url(#tsWaveBrand)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <path d="M9 23.5 C13 12.5, 17.5 12.5, 22 22 C26.5 31.5, 31 31.5, 35 20.5" stroke="rgba(56,189,248,0.28)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-            <path class="logo-current-arc" d="M9 23.5 C13 12.5, 17.5 12.5, 22 22 C26.5 31.5, 31 31.5, 35 20.5" stroke="url(#tsCurrentHot)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-            <circle class="logo-core-spark" cx="22" cy="22" r="3" fill="#ECFEFF"/>
-          </svg>
+          <img src="./assets/tattvasilicon.svg" width="46" height="46" alt="" class="brand-logo-mobile shrink-0" />
           <div class="leading-tight">
             <div class="brand-title-mobile text-[19px] sm:text-[21px] lg:text-[23px] font-bold tracking-tight text-white group-hover:text-teal-300 transition-colors flex items-baseline gap-1.5">
               <span class="brand-title-shimmer">TattvaSilicon</span>
@@ -2327,12 +2266,7 @@ function renderFooter() {
         <!-- Brand & Connect -->
         <div class="lg:col-span-2 space-y-4">
           <div class="flex items-center gap-2.5">
-            <svg width="38" height="38" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="shrink-0 overflow-visible">
-              <circle cx="22" cy="22" r="19" stroke="rgba(45,212,191,0.28)" stroke-width="1.4" fill="#061A2B"/>
-              <circle class="logo-current-outer" cx="22" cy="22" r="19" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-              <path class="logo-current-arc" d="M9 23.5 C13 12.5, 17.5 12.5, 22 22 C26.5 31.5, 31 31.5, 35 20.5" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-              <circle class="logo-core-spark" cx="22" cy="22" r="2.6" fill="#ECFEFF"/>
-            </svg>
+            <img src="./assets/tattvasilicon.svg" width="38" height="38" alt="" class="shrink-0" />
             <div>
               <div class="text-sm font-semibold text-white">TattvaSilicon</div>
               <div class="text-[10px] font-mono tracking-widest text-slate-400 uppercase">MoralSemi Pvt. Ltd.</div>
